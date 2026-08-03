@@ -44,3 +44,10 @@ revealEls.forEach((el) => observer.observe(el));
 
 // Footer year
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// Respect reduced-motion preference for the hero background video
+const heroVideo = document.querySelector('.hero-video');
+if (heroVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  heroVideo.pause();
+  heroVideo.removeAttribute('autoplay');
+}
